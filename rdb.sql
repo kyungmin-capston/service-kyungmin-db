@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS community (
     simple_introduce VARCHAR(50) NOT NULL,
     introduce TEXT NOT NULL,
     imgurl VARCHAR(255),
+    image_crop TEXT,
     created_at TIMESTAMP NOT NULL,
     updated_at TIMESTAMP,
     deleted_at TIMESTAMP,
@@ -147,6 +148,7 @@ CREATE TABLE IF NOT EXISTS user_pet (
     pet_birth DATE,
     pet_weight INTEGER,
     pet_image TEXT,
+    pet_image_crop TEXT,
     pet_allergy TEXT,
     created_at TIMESTAMP NOT NULL,
     updated_at TIMESTAMP,
@@ -193,6 +195,8 @@ CREATE INDEX IF NOT EXISTS idx_comment_post_id
     ON "comment" (post_id);
 CREATE INDEX IF NOT EXISTS idx_user_pet_user_id
     ON user_pet (user_id);
+ALTER TABLE community ADD COLUMN IF NOT EXISTS image_crop TEXT;
+ALTER TABLE user_pet ADD COLUMN IF NOT EXISTS pet_image_crop TEXT;
 CREATE INDEX IF NOT EXISTS idx_user_pet_walk_pet_id
     ON user_pet_walk (pet_id);
 CREATE INDEX IF NOT EXISTS idx_pet_walk_point_walk_id
